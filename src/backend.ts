@@ -3,11 +3,22 @@ declare const spindle: import("lumiverse-spindle-types").SpindleAPI;
 import {
   MAX_NOTES,
   applyNotePatch,
+  createNoteId,
   createNoteRecord,
   normalizePreferences,
 } from "./model";
 import { clearUserCache, enqueueUserOperation, loadNotebook, saveNotebook } from "./storage";
 import type { BackendToFrontend, FrontendToBackend, NotebookData } from "./types";
+
+async function nextNoteId(): Promise<string> {
+  try {
+    const id = await spindle.uuid?.v4();
+    if (typeof id === "string" && id.trim()) return id.trim();
+  } catch {
+    // Fall back to local generator.
+  }
+  return createNoteId();
+}
 
 function send(payload: BackendToFrontend, userId?: string, frontendSessionId?: string): void {
   if (frontendSessionId) {
@@ -56,7 +67,10 @@ async function handleMessage(
           if (notebook.notes.length >= MAX_NOTES) {
             throw new Error(`Notebook limit reached (${MAX_NOTES} notes). Empty trash or delete older notes first.`);
           }
-          const created = createNoteRecord(msg.note);
+          const created = createNoteRecord({
+            ...msg.note,
+            id: msg.note.id && msg.note.id.trim() ? msg.note.id.trim() : await nextNoteId(),
+          });
           const updated = await saveNotebook(
             {
               ...notebook,
@@ -104,6 +118,7 @@ async function handleMessage(
           }
           const copyTitle = source.title.trim() ? `${source.title.trim()} (Copy)` : "";
           const duplicate = createNoteRecord({
+            id: await nextNoteId(),
             title: copyTitle,
             content: source.content,
             accent: source.accent,
@@ -238,7 +253,11 @@ async function handleMessage(
             throw new Error(`Notebook limit reached (${MAX_NOTES} notes).`);
           }
           const now = Date.now();
-          const created = incoming.map((entry, idx) => createNoteRecord(entry, now + idx));
+          const created = await Promise.all(
+            incoming.map(async (entry, idx) =>
+              createNoteRecord({ ...entry, id: await nextNoteId() }, now + idx),
+            ),
+          );
           const updated = await saveNotebook(
             {
               ...notebook,

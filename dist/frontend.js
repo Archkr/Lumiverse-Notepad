@@ -531,11 +531,17 @@ var NOTE_TEMPLATES = [
     tags: ["outline"]
   }
 ];
-function createNoteId() {
-  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
-    return crypto.randomUUID();
+var fallbackIdCounter = 0;
+function createNoteId(uuid) {
+  if (uuid) {
+    try {
+      const value = uuid();
+      if (typeof value === "string" && value.trim())
+        return value.trim();
+    } catch {}
   }
-  return `note_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 10)}`;
+  fallbackIdCounter = (fallbackIdCounter + 1) % 1e6;
+  return `note_${Date.now().toString(36)}_${fallbackIdCounter.toString(36)}_${Math.random().toString(36).slice(2, 10)}`;
 }
 function isNoteAccent(value) {
   return typeof value === "string" && NOTE_ACCENTS.includes(value);
@@ -2659,7 +2665,7 @@ function setup(ctx) {
     const template = NOTE_TEMPLATES.find((t) => t.id === (options?.templateId ?? "blank")) ?? NOTE_TEMPLATES[0];
     const targetChatId = options?.linkToActiveChat ? options.chatId ?? activeChat.chatId : options?.chatId ?? null;
     const targetCharId = options?.linkToActiveChat ? options.characterId ?? activeChat.characterId : options?.characterId ?? null;
-    const id = createNoteId();
+    const id = createNoteId(ctx.uuid ? () => ctx.uuid.v4() : undefined);
     const draft = createNoteRecord({
       id,
       title: template.title,

@@ -357,7 +357,7 @@ export function setup(ctx: SpindleFrontendContext): () => void {
       ? (options.characterId ?? activeChat.characterId)
       : (options?.characterId ?? null);
 
-    const id = createNoteId();
+    const id = createNoteId(ctx.uuid ? () => ctx.uuid!.v4() : undefined);
     const draft = createNoteRecord({
       id,
       title: template.title,

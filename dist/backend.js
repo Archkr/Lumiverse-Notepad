@@ -88,11 +88,17 @@ var NOTE_TEMPLATES = [
     tags: ["outline"]
   }
 ];
-function createNoteId() {
-  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
-    return crypto.randomUUID();
+var fallbackIdCounter = 0;
+function createNoteId(uuid) {
+  if (uuid) {
+    try {
+      const value = uuid();
+      if (typeof value === "string" && value.trim())
+        return value.trim();
+    } catch {}
   }
-  return `note_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 10)}`;
+  fallbackIdCounter = (fallbackIdCounter + 1) % 1e6;
+  return `note_${Date.now().toString(36)}_${fallbackIdCounter.toString(36)}_${Math.random().toString(36).slice(2, 10)}`;
 }
 function isNoteAccent(value) {
   return typeof value === "string" && NOTE_ACCENTS.includes(value);
@@ -313,6 +319,14 @@ function clearUserCache(userId) {
 }
 
 // src/backend.ts
+async function nextNoteId() {
+  try {
+    const id = await spindle.uuid?.v4();
+    if (typeof id === "string" && id.trim())
+      return id.trim();
+  } catch {}
+  return createNoteId();
+}
 function send(payload, userId, frontendSessionId) {
   if (frontendSessionId) {
     spindle.sendToFrontend(payload, userId, { frontendSessionId });
@@ -346,7 +360,10 @@ async function handleMessage(raw, userId, frontendSessionId) {
           if (notebook.notes.length >= MAX_NOTES) {
             throw new Error(`Notebook limit reached (${MAX_NOTES} notes). Empty trash or delete older notes first.`);
           }
-          const created = createNoteRecord(msg.note);
+          const created = createNoteRecord({
+            ...msg.note,
+            id: msg.note.id && msg.note.id.trim() ? msg.note.id.trim() : await nextNoteId()
+          });
           const updated = await saveNotebook({
             ...notebook,
             notes: [created, ...notebook.notes],
@@ -389,6 +406,7 @@ async function handleMessage(raw, userId, frontendSessionId) {
           }
           const copyTitle = source.title.trim() ? `${source.title.trim()} (Copy)` : "";
           const duplicate = createNoteRecord({
+            id: await nextNoteId(),
             title: copyTitle,
             content: source.content,
             accent: source.accent,
@@ -499,7 +517,7 @@ async function handleMessage(raw, userId, frontendSessionId) {
             throw new Error(`Notebook limit reached (${MAX_NOTES} notes).`);
           }
           const now = Date.now();
-          const created = incoming.map((entry, idx) => createNoteRecord(entry, now + idx));
+          const created = await Promise.all(incoming.map(async (entry, idx) => createNoteRecord({ ...entry, id: await nextNoteId() }, now + idx)));
           const updated = await saveNotebook({
             ...notebook,
             notes: [...created, ...notebook.notes],

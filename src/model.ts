@@ -97,11 +97,19 @@ export const NOTE_TEMPLATES: ReadonlyArray<{
   },
 ];
 
-export function createNoteId(): string {
-  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
-    return crypto.randomUUID();
+let fallbackIdCounter = 0;
+
+export function createNoteId(uuid?: () => string): string {
+  if (uuid) {
+    try {
+      const value = uuid();
+      if (typeof value === "string" && value.trim()) return value.trim();
+    } catch {
+      // Fall back to local generator below.
+    }
   }
-  return `note_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 10)}`;
+  fallbackIdCounter = (fallbackIdCounter + 1) % 1_000_000;
+  return `note_${Date.now().toString(36)}_${fallbackIdCounter.toString(36)}_${Math.random().toString(36).slice(2, 10)}`;
 }
 
 export function isNoteAccent(value: unknown): value is NoteAccent {
