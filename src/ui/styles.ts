@@ -1296,12 +1296,30 @@ export const NOTEPAD_CSS = `
 
 .ln-preview ul,
 .ln-preview ol {
-  margin: 0 0 0.85em;
+  margin: 0 0 0.95em;
   padding-left: 20px;
 }
 
+.ln-preview ul:not(.ln-md-task-list) {
+  list-style-type: disc;
+  list-style-position: outside;
+}
+
+.ln-preview ol {
+  list-style-type: decimal;
+  list-style-position: outside;
+}
+
 .ln-preview li {
-  margin: 0.25em 0;
+  margin: 0.35em 0;
+}
+
+.ln-preview li::marker {
+  color: var(--ln-note-accent);
+}
+
+.ln-md-spacer {
+  height: 0.9em;
 }
 
 .ln-preview ul.ln-md-task-list {

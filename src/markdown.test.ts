@@ -45,4 +45,22 @@ describe("markdown", () => {
     expect(host.querySelector(".ln-md-codelang")?.textContent).toBe("ts");
     expect(host.querySelector("pre code")?.textContent).toBe("const x = 1 < 2;");
   });
+
+  it("preserves intentional extra blank lines and separates bullet lists cleanly", () => {
+    const dom = new JSDOM("<!doctype html><html><body><div id='host'></div></body></html>");
+    const doc = dom.window.document;
+    const host = doc.getElementById("host")!;
+
+    const md = [
+      "* First bullet",
+      "",
+      "",
+      "* Second bullet",
+    ].join("\n");
+
+    host.appendChild(renderMarkdownToFragment(md, doc));
+
+    expect(host.querySelectorAll("ul").length).toBe(2);
+    expect(host.querySelectorAll(".ln-md-spacer").length).toBe(1);
+  });
 });

@@ -108,54 +108,6 @@ ${selected}
     }
   }
 }
-function handleSmartEnter(value, selectionStart, selectionEnd) {
-  if (selectionStart !== selectionEnd)
-    return null;
-  const lineStart = value.lastIndexOf(`
-`, Math.max(0, selectionStart - 1)) + 1;
-  const currentLineBeforeCursor = value.slice(lineStart, selectionStart);
-  const lineEndIdx = value.indexOf(`
-`, selectionStart);
-  const fullLine = value.slice(lineStart, lineEndIdx === -1 ? value.length : lineEndIdx);
-  const taskMatch = currentLineBeforeCursor.match(/^([ \t]*[-*+]\s+\[)[ xX](\]\s+)(.*)$/);
-  if (taskMatch) {
-    if (!taskMatch[3].trim() && fullLine.trim().length <= 5) {
-      const next2 = value.slice(0, lineStart) + value.slice(selectionStart);
-      return { value: next2, selectionStart: lineStart, selectionEnd: lineStart };
-    }
-    const insert = `
-${taskMatch[1]} ${taskMatch[2]}`;
-    const next = value.slice(0, selectionStart) + insert + value.slice(selectionEnd);
-    const cursor = selectionStart + insert.length;
-    return { value: next, selectionStart: cursor, selectionEnd: cursor };
-  }
-  const bulletMatch = currentLineBeforeCursor.match(/^([ \t]*[-*+]\s+)(.*)$/);
-  if (bulletMatch) {
-    if (!bulletMatch[2].trim() && fullLine.trim().length <= 1) {
-      const next2 = value.slice(0, lineStart) + value.slice(selectionStart);
-      return { value: next2, selectionStart: lineStart, selectionEnd: lineStart };
-    }
-    const insert = `
-${bulletMatch[1]}`;
-    const next = value.slice(0, selectionStart) + insert + value.slice(selectionEnd);
-    const cursor = selectionStart + insert.length;
-    return { value: next, selectionStart: cursor, selectionEnd: cursor };
-  }
-  const orderedMatch = currentLineBeforeCursor.match(/^([ \t]*)(\d+)(\.\s+)(.*)$/);
-  if (orderedMatch) {
-    if (!orderedMatch[4].trim() && fullLine.trim() === `${orderedMatch[2]}.`) {
-      const next2 = value.slice(0, lineStart) + value.slice(selectionStart);
-      return { value: next2, selectionStart: lineStart, selectionEnd: lineStart };
-    }
-    const nextNum = Number(orderedMatch[2]) + 1;
-    const insert = `
-${orderedMatch[1]}${nextNum}${orderedMatch[3]}`;
-    const next = value.slice(0, selectionStart) + insert + value.slice(selectionEnd);
-    const cursor = selectionStart + insert.length;
-    return { value: next, selectionStart: cursor, selectionEnd: cursor };
-  }
-  return null;
-}
 function handleSmartTab(value, selectionStart, selectionEnd, outdent) {
   const lineStart = value.lastIndexOf(`
 `, Math.max(0, selectionStart - 1)) + 1;
@@ -297,7 +249,19 @@ function renderMarkdownToFragment(source, doc = document, options = {}) {
   while (i < lines.length) {
     const line = lines[i];
     if (!line.trim()) {
-      i += 1;
+      let blankRun = 0;
+      while (i < lines.length && !lines[i].trim()) {
+        blankRun += 1;
+        i += 1;
+      }
+      if (fragment.childNodes.length > 0 && i < lines.length && blankRun > 1) {
+        for (let b = 1;b < blankRun; b += 1) {
+          const spacer = doc.createElement("div");
+          spacer.className = "ln-md-spacer";
+          spacer.setAttribute("aria-hidden", "true");
+          fragment.appendChild(spacer);
+        }
+      }
       continue;
     }
     const fenceMatch = line.match(/^[ \t]*```([a-zA-Z0-9_-]*)\s*$/);
@@ -372,10 +336,10 @@ function renderMarkdownToFragment(source, doc = document, options = {}) {
       fragment.appendChild(bq);
       continue;
     }
-    if (/^[ \t]*[-*+]\s+/.test(line)) {
+    if (/^[ \t]*[-*+]\s+\S/.test(line)) {
       const ul = doc.createElement("ul");
       let hasTask = false;
-      while (i < lines.length && /^[ \t]*[-*+]\s+/.test(lines[i])) {
+      while (i < lines.length && /^[ \t]*[-*+]\s+\S/.test(lines[i])) {
         const lineIndex = i;
         const rawItem = lines[i];
         const taskMatch = rawItem.match(/^[ \t]*[-*+]\s+\[([ xX])\]\s*(.*)$/);
@@ -427,7 +391,7 @@ function renderMarkdownToFragment(source, doc = document, options = {}) {
       continue;
     }
     const paraLines = [];
-    while (i < lines.length && lines[i].trim() && !/^[ \t]*```/.test(lines[i]) && !/^#{1,4}\s+/.test(lines[i]) && !/^[ \t]*>/.test(lines[i]) && !/^[ \t]*[-*+]\s+/.test(lines[i]) && !/^[ \t]*\d+\.\s+/.test(lines[i]) && !/^[ \t]*([-*_])(?:\s*\1){2,}\s*$/.test(lines[i])) {
+    while (i < lines.length && lines[i].trim() && !/^[ \t]*```/.test(lines[i]) && !/^#{1,4}\s+/.test(lines[i]) && !/^[ \t]*>/.test(lines[i]) && !/^[ \t]*[-*+]\s+\S/.test(lines[i]) && !/^[ \t]*\d+\.\s+/.test(lines[i]) && !/^[ \t]*([-*_])(?:\s*\1){2,}\s*$/.test(lines[i])) {
       paraLines.push(lines[i]);
       i += 1;
     }
@@ -2246,12 +2210,30 @@ var NOTEPAD_CSS = `
 
 .ln-preview ul,
 .ln-preview ol {
-  margin: 0 0 0.85em;
+  margin: 0 0 0.95em;
   padding-left: 20px;
 }
 
+.ln-preview ul:not(.ln-md-task-list) {
+  list-style-type: disc;
+  list-style-position: outside;
+}
+
+.ln-preview ol {
+  list-style-type: decimal;
+  list-style-position: outside;
+}
+
 .ln-preview li {
-  margin: 0.25em 0;
+  margin: 0.35em 0;
+}
+
+.ln-preview li::marker {
+  color: var(--ln-note-accent);
+}
+
+.ln-md-spacer {
+  height: 0.9em;
 }
 
 .ln-preview ul.ln-md-task-list {
@@ -2495,7 +2477,6 @@ var GUIDE_MARKDOWN = [
   "- `Ctrl/Cmd + Shift + X` — ~~Strikethrough~~",
   "- `Ctrl/Cmd + Shift + P` — Toggle Write / Preview",
   "- `Ctrl/Cmd + S` — Save immediately",
-  "- `Enter` on a list or checklist — Auto-continue item",
   "- `Tab` / `Shift + Tab` — Indent or outdent lines"
 ].join(`
 `);
@@ -3748,23 +3729,6 @@ function setup(ctx) {
         if (key === "s") {
           e.preventDefault();
           flushAutosave();
-          return;
-        }
-      }
-      if (e.key === "Enter" && !e.shiftKey && !mod) {
-        const next = handleSmartEnter(textarea.value, textarea.selectionStart, textarea.selectionEnd);
-        if (next) {
-          e.preventDefault();
-          textarea.value = next.value;
-          textarea.setSelectionRange(next.selectionStart, next.selectionEnd);
-          autoResizeTextarea(textarea);
-          const current = getOpenNote();
-          if (current) {
-            queueNotePatch(current.id, { content: next.value });
-            const updated = getOpenNote();
-            if (updated)
-              refreshEditorMetrics(updated);
-          }
           return;
         }
       }

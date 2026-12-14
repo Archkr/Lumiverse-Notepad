@@ -1,7 +1,6 @@
 import type { SpindleFrontendContext } from "lumiverse-spindle-types";
 import {
   applyFormatAction,
-  handleSmartEnter,
   handleSmartTab,
   toggleCheckboxAtLine,
   type FormatAction,
@@ -85,7 +84,6 @@ const GUIDE_MARKDOWN = [
   "- `Ctrl/Cmd + Shift + X` — ~~Strikethrough~~",
   "- `Ctrl/Cmd + Shift + P` — Toggle Write / Preview",
   "- `Ctrl/Cmd + S` — Save immediately",
-  "- `Enter` on a list or checklist — Auto-continue item",
   "- `Tab` / `Shift + Tab` — Indent or outdent lines",
 ].join("\n");
 
@@ -1645,23 +1643,6 @@ export function setup(ctx: SpindleFrontendContext): () => void {
         if (key === "s") {
           e.preventDefault();
           flushAutosave();
-          return;
-        }
-      }
-
-      if (e.key === "Enter" && !e.shiftKey && !mod) {
-        const next = handleSmartEnter(textarea.value, textarea.selectionStart, textarea.selectionEnd);
-        if (next) {
-          e.preventDefault();
-          textarea.value = next.value;
-          textarea.setSelectionRange(next.selectionStart, next.selectionEnd);
-          autoResizeTextarea(textarea);
-          const current = getOpenNote();
-          if (current) {
-            queueNotePatch(current.id, { content: next.value });
-            const updated = getOpenNote();
-            if (updated) refreshEditorMetrics(updated);
-          }
           return;
         }
       }

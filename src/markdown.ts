@@ -91,9 +91,21 @@ export function renderMarkdownToFragment(
   while (i < lines.length) {
     const line = lines[i];
 
-    // Skip blank lines
+    // Preserve extra intentional blank lines while skipping single block-separator blank lines
     if (!line.trim()) {
-      i += 1;
+      let blankRun = 0;
+      while (i < lines.length && !lines[i].trim()) {
+        blankRun += 1;
+        i += 1;
+      }
+      if (fragment.childNodes.length > 0 && i < lines.length && blankRun > 1) {
+        for (let b = 1; b < blankRun; b += 1) {
+          const spacer = doc.createElement("div");
+          spacer.className = "ln-md-spacer";
+          spacer.setAttribute("aria-hidden", "true");
+          fragment.appendChild(spacer);
+        }
+      }
       continue;
     }
 
@@ -179,11 +191,11 @@ export function renderMarkdownToFragment(
       continue;
     }
 
-    // Checklist / unordered list
-    if (/^[ \t]*[-*+]\s+/.test(line)) {
+    // Checklist / unordered list (require non-empty content after marker so stray "*" lines don't swallow items)
+    if (/^[ \t]*[-*+]\s+\S/.test(line)) {
       const ul = doc.createElement("ul");
       let hasTask = false;
-      while (i < lines.length && /^[ \t]*[-*+]\s+/.test(lines[i])) {
+      while (i < lines.length && /^[ \t]*[-*+]\s+\S/.test(lines[i])) {
         const lineIndex = i;
         const rawItem = lines[i];
         const taskMatch = rawItem.match(/^[ \t]*[-*+]\s+\[([ xX])\]\s*(.*)$/);
@@ -251,7 +263,7 @@ export function renderMarkdownToFragment(
       !/^[ \t]*```/.test(lines[i]) &&
       !/^#{1,4}\s+/.test(lines[i]) &&
       !/^[ \t]*>/.test(lines[i]) &&
-      !/^[ \t]*[-*+]\s+/.test(lines[i]) &&
+      !/^[ \t]*[-*+]\s+\S/.test(lines[i]) &&
       !/^[ \t]*\d+\.\s+/.test(lines[i]) &&
       !/^[ \t]*([-*_])(?:\s*\1){2,}\s*$/.test(lines[i])
     ) {
