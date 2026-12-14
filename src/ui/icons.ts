@@ -1,0 +1,36 @@
+/** Custom side-drawer tab icon: refined folded page with subtle editorial lines */
+export const NOTEPAD_DRAWER_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 3.5H7.2A2.2 2.2 0 0 0 5 5.7v12.6a2.2 2.2 0 0 0 2.2 2.2h9.6a2.2 2.2 0 0 0 2.2-2.2V8l-4.5-4.5Z"/><path d="M14.5 3.5V8H19"/><path d="M8.75 12h6.5"/><path d="M8.75 15.5h4.2"/></svg>`;
+
+export const ICONS = {
+  notepad: NOTEPAD_DRAWER_ICON,
+  plus: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M8 3.2v9.6M3.2 8h9.6"/></svg>`,
+  search: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.2" cy="7.2" r="4.5"/><path d="m10.7 10.7 3 3"/></svg>`,
+  close: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"><path d="M4.2 4.2l7.6 7.6M11.8 4.2l-7.6 7.6"/></svg>`,
+  back: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg>`,
+  pin: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.2 2.5h5.6M6 2.5v3.6L4.2 8.2v1h7.6v-1L10 6.1V2.5M8 9.2v4.3"/></svg>`,
+  pinFilled: `<svg viewBox="0 0 16 16" fill="currentColor"><path d="M5.2 2.2a.7.7 0 0 0 0 1.4h.2v2.4L3.8 7.8a.7.7 0 0 0-.2.5v.9c0 .4.3.7.7.7h3v3.6a.7.7 0 0 0 1.4 0V9.9h3c.4 0 .7-.3.7-.7v-.9a.7.7 0 0 0-.2-.5L10.6 6V3.6h.2a.7.7 0 1 0 0-1.4H5.2Z"/></svg>`,
+  more: `<svg viewBox="0 0 16 16" fill="currentColor"><circle cx="3.3" cy="8" r="1.25"/><circle cx="8" cy="8" r="1.25"/><circle cx="12.7" cy="8" r="1.25"/></svg>`,
+  chat: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.6 4.4A2.2 2.2 0 0 1 4.8 2.2h6.4a2.2 2.2 0 0 1 2.2 2.2v4.8a2.2 2.2 0 0 1-2.2 2.2H6.6L3.4 13.7a.45.45 0 0 1-.8-.32V4.4Z"/></svg>`,
+  edit: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11.3 2.5a1.5 1.5 0 0 1 2.1 2.1L5.8 12.2l-3 .8.8-3 7.7-7.5Z"/></svg>`,
+  eye: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1.8 8s2.3-4 6.2-4 6.2 4 6.2 4-2.3 4-6.2 4S1.8 8 1.8 8Z"/><circle cx="8" cy="8" r="1.8"/></svg>`,
+  check: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 8.3 3 3 6-6.3"/></svg>`,
+  checklist: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 5 1.4 1.4 2.5-2.6M2.5 11l1.4 1.4 2.5-2.6M8.3 5.2h5.2M8.3 11.2h5.2"/></svg>`,
+  trash: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.8 4.5h10.4M6 2.5h4l.5 2H5.5l.5-2ZM4.4 4.5l.6 8.8c0 .6.5 1 1 1h4c.6 0 1-.4 1-1l.6-8.8M6.8 7.3v4M9.2 7.3v4"/></svg>`,
+  restore: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.6A5 5 0 1 1 4.6 11.7"/><path d="M2.5 4.2v3.6h3.6"/></svg>`,
+  copy: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="5.5" width="8" height="8" rx="1.6"/><path d="M10.5 5.5V4a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 4v5A1.5 1.5 0 0 0 4 10.5h1.5"/></svg>`,
+  download: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5v7.8M5 7.5 8 10.6l3-3.1M3 13h10"/></svg>`,
+  tag: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8.4V3.5a1 1 0 0 1 1-1h4.9l5.2 5.2a1.2 1.2 0 0 1 0 1.7l-4.2 4.2a1.2 1.2 0 0 1-1.7 0L2.5 8.4Z"/><circle cx="5.7" cy="5.7" r=".8" fill="currentColor" stroke="none"/></svg>`,
+  sort: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.5h10M4.8 8h6.4M6.6 11.5h2.8"/></svg>`,
+  sparkle: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2c.3 2.4 1.6 3.7 4 4-2.4.3-3.7 1.6-4 4-.3-2.4-1.6-3.7-4-4 2.4-.3 3.7-1.6 4-4Z"/><path d="M12.6 10.2c.2 1.1.8 1.7 1.9 1.9-1.1.2-1.7.8-1.9 1.9-.2-1.1-.8-1.7-1.9-1.9 1.1-.2 1.7-.8 1.9-1.9Z"/></svg>`,
+  bold: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 3.2h4.2a2.4 2.4 0 0 1 0 4.8H4.5V3.2Zm0 4.8h4.8a2.4 2.4 0 0 1 0 4.8H4.5V8Z"/></svg>`,
+  italic: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6.8 3.2h4.8M4.4 12.8h4.8M9.5 3.2l-3 9.6"/></svg>`,
+  strike: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round"><path d="M2.6 8h10.8M11 5.2c-.3-1.2-1.5-2-3-2-1.6 0-2.8.8-2.8 2 0 1 .7 1.6 2 2M5.2 11c.4 1.1 1.5 1.8 3 1.8 1.7 0 2.9-.8 2.9-2.1 0-.7-.3-1.2-.8-1.6"/></svg>`,
+  heading: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"><path d="M4 3.2v9.6M12 3.2v9.6M4 8h8"/></svg>`,
+  bullet: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round"><circle cx="3.3" cy="4.4" r=".9" fill="currentColor" stroke="none"/><circle cx="3.3" cy="8" r=".9" fill="currentColor" stroke="none"/><circle cx="3.3" cy="11.6" r=".9" fill="currentColor" stroke="none"/><path d="M6.4 4.4h7M6.4 8h7M6.4 11.6h7"/></svg>`,
+  quote: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 5.5H4a1.5 1.5 0 0 0-1.5 1.5v2A1.5 1.5 0 0 0 4 10.5h1.5V12c0 .6-.4 1-1 1M13 5.5h-2.5A1.5 1.5 0 0 0 9 7v2a1.5 1.5 0 0 0 1.5 1.5H12V12c0 .6-.4 1-1 1"/></svg>`,
+  code: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 4.5 2.2 8l3.3 3.5M10.5 4.5 13.8 8l-3.3 3.5M9 3.5 7 12.5"/></svg>`,
+  divider: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2.5 8h11"/></svg>`,
+  palette: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.2a5.8 5.8 0 1 0 0 11.6c1 0 1.6-.6 1.6-1.3 0-.4-.2-.7-.4-1-.2-.2-.3-.5-.3-.8 0-.6.5-1.1 1.1-1.1h1.3A2.5 2.5 0 0 0 13.8 7c0-2.7-2.6-4.8-5.8-4.8Z"/><circle cx="5.2" cy="7.2" r=".7" fill="currentColor" stroke="none"/><circle cx="7.4" cy="5.2" r=".7" fill="currentColor" stroke="none"/><circle cx="10.4" cy="5.6" r=".7" fill="currentColor" stroke="none"/></svg>`,
+} as const;
+
+export type IconName = keyof typeof ICONS;
