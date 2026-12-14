@@ -204,6 +204,12 @@ export function setup(ctx: SpindleFrontendContext): () => void {
   });
   cleanups.push(() => drawer.destroy());
 
+  drawer.root.style.width = "100%";
+  drawer.root.style.height = "100%";
+  drawer.root.style.display = "flex";
+  drawer.root.style.flexDirection = "column";
+  drawer.root.style.minHeight = "0";
+
   const root = el("div", "ln-root");
   root.dataset.font = "sans";
   root.dataset.accent = "default";
@@ -276,10 +282,8 @@ export function setup(ctx: SpindleFrontendContext): () => void {
     return notebook.notes.find((n) => n.id === openNoteId && n.trashedAt === null) ?? null;
   }
 
-  function autoResizeTextarea(ta: HTMLTextAreaElement): void {
-    ta.style.height = "auto";
-    const nextHeight = Math.max(320, ta.scrollHeight);
-    ta.style.height = `${nextHeight}px`;
+  function autoResizeTextarea(_ta: HTMLTextAreaElement): void {
+    // Textarea flexes to fill 100% of the drawer height and scrolls smoothly inside.
   }
 
   function updateSaveIndicator(next: SaveState): void {
@@ -589,10 +593,6 @@ export function setup(ctx: SpindleFrontendContext): () => void {
 
   const bannerSlot = el("div", "ln-banner-slot");
   const viewSlot = el("div", "ln-view-slot");
-  viewSlot.style.display = "flex";
-  viewSlot.style.flexDirection = "column";
-  viewSlot.style.flex = "1";
-  viewSlot.style.minHeight = "0";
   root.append(bannerSlot, viewSlot);
 
   function renderBannerSlot(): void {

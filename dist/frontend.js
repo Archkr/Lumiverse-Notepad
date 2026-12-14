@@ -993,12 +993,27 @@ var NOTEPAD_CSS = `
   display: flex;
   flex-direction: column;
   width: 100%;
-  min-height: 100%;
+  height: 100%;
+  flex: 1 1 0;
+  min-height: 0;
+  padding-bottom: 12px;
   color: var(--ln-text);
   font-family: var(--ln-font-sans);
   font-size: 13px;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
+}
+
+.ln-banner-slot {
+  flex: 0 0 auto;
+}
+
+.ln-view-slot {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  min-height: 0;
+  height: 100%;
 }
 
 .ln-root *, .ln-root *::before, .ln-root *::after {
@@ -1210,9 +1225,10 @@ var NOTEPAD_CSS = `
   display: flex;
   flex-direction: column;
   gap: 11px;
-  flex: 1;
+  flex: 1 1 0;
+  height: 100%;
   min-height: 0;
-  padding: 2px 2px 18px;
+  padding: 2px 2px 0;
   animation: ln-fade-in 170ms var(--ln-ease);
 }
 
@@ -1527,6 +1543,10 @@ var NOTEPAD_CSS = `
   display: flex;
   flex-direction: column;
   gap: 8px;
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+  padding-bottom: 8px;
 }
 
 .ln-group-label {
@@ -1829,8 +1849,9 @@ var NOTEPAD_CSS = `
 .ln-editor {
   display: flex;
   flex-direction: column;
-  flex: 1;
-  min-height: 100%;
+  flex: 1 1 0;
+  height: 100%;
+  min-height: 0;
   border: 1px solid var(--ln-border);
   border-radius: var(--ln-radius-lg);
   background:
@@ -2104,17 +2125,20 @@ var NOTEPAD_CSS = `
 .ln-editor-body {
   display: flex;
   flex-direction: column;
-  flex: 1;
-  min-height: 300px;
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: hidden;
 }
 
 .ln-textarea {
-  flex: 1;
+  flex: 1 1 0;
   width: 100%;
-  min-height: 320px;
+  height: 100%;
+  min-height: 0;
   padding: 13px 15px 28px;
   border: 0;
   resize: none;
+  overflow-y: auto;
   background: transparent;
   color: var(--ln-text);
   font-size: 13.5px;
@@ -2153,8 +2177,10 @@ var NOTEPAD_CSS = `
 /* Rendered Markdown Preview */
 
 .ln-preview {
-  flex: 1;
-  min-height: 320px;
+  flex: 1 1 0;
+  height: 100%;
+  min-height: 0;
+  overflow-y: auto;
   padding: 13px 15px 28px;
   font-size: 13.5px;
   line-height: 1.68;
@@ -2558,6 +2584,11 @@ function setup(ctx) {
     }
   });
   cleanups.push(() => drawer.destroy());
+  drawer.root.style.width = "100%";
+  drawer.root.style.height = "100%";
+  drawer.root.style.display = "flex";
+  drawer.root.style.flexDirection = "column";
+  drawer.root.style.minHeight = "0";
   const root = el("div", "ln-root");
   root.dataset.font = "sans";
   root.dataset.accent = "default";
@@ -2606,11 +2637,7 @@ function setup(ctx) {
       return null;
     return notebook.notes.find((n) => n.id === openNoteId && n.trashedAt === null) ?? null;
   }
-  function autoResizeTextarea(ta) {
-    ta.style.height = "auto";
-    const nextHeight = Math.max(320, ta.scrollHeight);
-    ta.style.height = `${nextHeight}px`;
-  }
+  function autoResizeTextarea(_ta) {}
   function updateSaveIndicator(next) {
     saveState = next;
     if (!activeEditorRefs)
@@ -2863,10 +2890,6 @@ function setup(ctx) {
   }
   const bannerSlot = el("div", "ln-banner-slot");
   const viewSlot = el("div", "ln-view-slot");
-  viewSlot.style.display = "flex";
-  viewSlot.style.flexDirection = "column";
-  viewSlot.style.flex = "1";
-  viewSlot.style.minHeight = "0";
   root.append(bannerSlot, viewSlot);
   function renderBannerSlot() {
     bannerSlot.replaceChildren();
